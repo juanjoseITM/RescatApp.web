@@ -1,0 +1,47 @@
+@model Usuario
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3">Crear cuenta</h1>
+                <form asp-action="Registro" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label"></label>
+                        <input asp-for="Nombre" class="form-control" />
+                        <span asp-validation-for="Nombre" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Correo</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Telefono" class="form-label"></label>
+                        <input asp-for="Telefono" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Clave" class="form-label"></label>
+                        <input asp-for="Clave" class="form-control" />
+                        <span asp-validation-for="Clave" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Rol" class="form-label">Me registro como</label>
+                        @* El rol Administrador solo lo asigna otro administrador desde Usuarios *@
+                        <select asp-for="Rol" asp-items="@(new SelectList(new[] { "Adoptante", "Refugio" }))" class="form-select"></select>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Registrarme</button>
+                </form>
+                <p class="text-center small mt-3 mb-0"><a asp-action="Login">Ya tengo cuenta</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

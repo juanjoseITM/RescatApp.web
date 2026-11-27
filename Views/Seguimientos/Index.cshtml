@@ -1,0 +1,71 @@
+@model List<Seguimiento>
+@{
+    var mascota = (Mascota)ViewBag.Mascota;
+    var usuarios = (List<Usuario>)ViewBag.Usuarios;
+    ViewData["Title"] = $"Seguimientos de {mascota.Nombre}";
+    var nuevo = new Seguimiento { IdMascota = mascota.IdMascota };
+}
+
+<a class="small" asp-controller="Mascotas" asp-action="Index">← Volver a mascotas</a>
+<h1 class="h3 mt-2 mb-3">Seguimientos de @mascota.Nombre <small class="text-muted fs-6">@mascota.Especie · @mascota.EstadoAdopcion</small></h1>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        @if (Model.Count == 0)
+        {
+            <p class="text-muted">Esta mascota aún no tiene seguimientos.</p>
+        }
+        @foreach (var seguimiento in Model.OrderByDescending(s => s.FechaSeguimiento))
+        {
+            <div class="card mb-2 shadow-sm">
+                <div class="card-body py-2">
+                    <div class="d-flex justify-content-between">
+                        <strong>@seguimiento.FechaSeguimiento.ToString("dd/MM/yyyy")</strong>
+                        <span class="badge text-bg-info">@(seguimiento.EstadoSalud ?? "Sin estado")</span>
+                    </div>
+                    <div class="small">Peso: @(seguimiento.PesoActual?.ToString("0.##") ?? "-") kg</div>
+                    <div class="small text-muted">@seguimiento.Observaciones</div>
+                    @if (!string.IsNullOrEmpty(seguimiento.FotoEvidencia))
+                    {
+                        <a class="small" href="@seguimiento.FotoEvidencia" target="_blank" rel="noopener">Ver foto</a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Nuevo seguimiento</h2>
+                <form asp-action="Crear" method="post">
+                    <input type="hidden" name="IdMascota" value="@nuevo.IdMascota" />
+                    <div class="mb-2">
+                        <label class="form-label" for="PesoActual">Peso actual (kg)</label>
+                        <input class="form-control" type="number" step="0.01" min="0" id="PesoActual" name="PesoActual" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="EstadoSalud">Estado de salud</label>
+                        <select class="form-select" id="EstadoSalud" name="EstadoSalud" asp-items="@(new SelectList(Catalogos.EstadosSalud))"></select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="IdAdoptante">Adoptante</label>
+                        <select class="form-select" id="IdAdoptante" name="IdAdoptante"
+                                asp-items="@(new SelectList(usuarios, nameof(Usuario.IdUsuario), nameof(Usuario.Nombre)))">
+                            <option value="0">Seleccione...</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label" for="Observaciones">Observaciones</label>
+                        <textarea class="form-control" id="Observaciones" name="Observaciones" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="FotoEvidencia">Foto (URL)</label>
+                        <input class="form-control" type="url" id="FotoEvidencia" name="FotoEvidencia" />
+                    </div>
+                    <button type="submit" class="btn btn-success">Registrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

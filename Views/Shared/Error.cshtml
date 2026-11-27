@@ -1,0 +1,18 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="alert alert-danger">
+    <h4 class="alert-heading">No se pudo completar la operación</h4>
+    <p class="mb-1">El frontend no obtuvo respuesta válida de la API. Verifique que:</p>
+    <ul class="mb-2">
+        <li>La API de RescatApp esté corriendo (por defecto en <code>http://localhost:5174</code>).</li>
+        <li>La API tenga conexión con la base de datos.</li>
+    </ul>
+    @if (Model.ShowRequestId)
+    {
+        <small>Código de seguimiento: <code>@Model.RequestId</code></small>
+    }
+</div>
+<a class="btn btn-secondary" asp-controller="Home" asp-action="Index">Volver al inicio</a>

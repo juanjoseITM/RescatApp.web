@@ -1,0 +1,29 @@
+@model List<Refugio>
+@{
+    ViewData["Title"] = "Refugios";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Refugios</h1>
+    <a class="btn btn-success" asp-action="Crear">Registrar refugio</a>
+</div>
+
+<div class="row g-3">
+    @foreach (var refugio in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h5 card-title">@refugio.NombreRefugio</h2>
+                    <p class="card-text small text-muted mb-2">@refugio.Descripcion</p>
+                    <p class="card-text small mb-0">📍 @(refugio.Direccion ?? "Sin dirección")</p>
+                    <p class="card-text small">📞 @(refugio.Telefono ?? "Sin teléfono")</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No hay refugios registrados.</p>
+}

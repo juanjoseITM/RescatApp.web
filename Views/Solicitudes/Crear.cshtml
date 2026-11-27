@@ -1,0 +1,34 @@
+@model Solicitud
+@{
+    ViewData["Title"] = "Nueva solicitud";
+    var mascotas = (List<Mascota>)ViewBag.Mascotas;
+    var usuarios = (List<Usuario>)ViewBag.Usuarios;
+}
+
+<h1 class="h3 mb-3">Nueva solicitud de adopción</h1>
+
+<form asp-action="Crear" method="post" class="col-lg-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    <div class="mb-3">
+        <label asp-for="IdMascota" class="form-label"></label>
+        <select asp-for="IdMascota" class="form-select"
+                asp-items="@(new SelectList(mascotas.Select(m => new { m.IdMascota, Texto = $"{m.Nombre} ({m.Especie} · {m.EstadoAdopcion})" }), "IdMascota", "Texto"))">
+            <option value="0">Seleccione...</option>
+        </select>
+        <span asp-validation-for="IdMascota" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="IdAdoptante" class="form-label"></label>
+        <select asp-for="IdAdoptante" class="form-select"
+                asp-items="@(new SelectList(usuarios, nameof(Usuario.IdUsuario), nameof(Usuario.Nombre)))">
+            <option value="0">Seleccione...</option>
+        </select>
+        <span asp-validation-for="IdAdoptante" class="text-danger small"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Enviar solicitud</button>
+    <a class="btn btn-link" asp-action="Index">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

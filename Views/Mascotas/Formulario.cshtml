@@ -1,0 +1,76 @@
+@model Mascota
+@{
+    bool esNueva = Model.IdMascota == 0;
+    ViewData["Title"] = esNueva ? "Registrar mascota" : "Editar mascota";
+    var usuarios = (List<Usuario>)ViewBag.Usuarios;
+}
+
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<form asp-action="Guardar" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    <input type="hidden" asp-for="IdMascota" />
+    <input type="hidden" asp-for="FechaIngreso" />
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" />
+            <span asp-validation-for="Nombre" class="text-danger small"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Especie" class="form-label"></label>
+            <input asp-for="Especie" class="form-control" placeholder="Perro, Gato..." />
+            <span asp-validation-for="Especie" class="text-danger small"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Raza" class="form-label"></label>
+            <input asp-for="Raza" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="EdadAprox" class="form-label"></label>
+            <input asp-for="EdadAprox" class="form-control" />
+            <span asp-validation-for="EdadAprox" class="text-danger small"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Sexo" class="form-label"></label>
+            <select asp-for="Sexo" asp-items="@(new SelectList(Catalogos.Sexos))" class="form-select">
+                <option value="">Sin dato</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="Tamano" class="form-label"></label>
+            <select asp-for="Tamano" asp-items="@(new SelectList(Catalogos.Tamanos))" class="form-select">
+                <option value="">Sin dato</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="EstadoSalud" class="form-label"></label>
+            <select asp-for="EstadoSalud" asp-items="@(new SelectList(Catalogos.EstadosSalud))" class="form-select">
+                <option value="">Sin dato</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="EstadoAdopcion" class="form-label"></label>
+            <select asp-for="EstadoAdopcion" asp-items="@(new SelectList(Catalogos.EstadosAdopcion))" class="form-select"></select>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="IdRescatista" class="form-label"></label>
+            <select asp-for="IdRescatista" asp-items="@(new SelectList(usuarios, nameof(Usuario.IdUsuario), nameof(Usuario.Nombre)))" class="form-select">
+                <option value="0">Seleccione...</option>
+            </select>
+            <span asp-validation-for="IdRescatista" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Descripcion" class="form-label"></label>
+            <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a class="btn btn-link" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,33 @@
+@model Refugio
+@{
+    ViewData["Title"] = "Registrar refugio";
+}
+
+<h1 class="h3 mb-3">Registrar refugio</h1>
+
+<form asp-action="Crear" method="post" class="col-lg-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+    <div class="mb-3">
+        <label asp-for="NombreRefugio" class="form-label"></label>
+        <input asp-for="NombreRefugio" class="form-control" />
+        <span asp-validation-for="NombreRefugio" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Direccion" class="form-label"></label>
+        <input asp-for="Direccion" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descripcion" class="form-label"></label>
+        <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a class="btn btn-link" asp-action="Index">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

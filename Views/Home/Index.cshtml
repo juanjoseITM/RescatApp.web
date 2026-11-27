@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+    var modulos = new[]
+    {
+        (Titulo: "Mascotas", Texto: "Registrar, editar y filtrar las mascotas rescatadas.", Controlador: "Mascotas"),
+        (Titulo: "Solicitudes", Texto: "Solicitar adopciones y cambiar su estado.", Controlador: "Solicitudes"),
+        (Titulo: "Refugios", Texto: "Consultar y registrar refugios.", Controlador: "Refugios"),
+        (Titulo: "Usuarios", Texto: "Administrar adoptantes, refugios y administradores.", Controlador: "Usuarios")
+    };
+}
+
+<h1 class="h3 mb-1">Hola, @Context.Session.GetString(Sesion.Nombre)</h1>
+<p class="text-muted mb-4">¿Qué quiere gestionar hoy?</p>
+
+<div class="row g-3">
+    @foreach (var modulo in modulos)
+    {
+        <div class="col-sm-6 col-lg-3">
+            <a class="card h-100 text-decoration-none text-reset shadow-sm" asp-controller="@modulo.Controlador" asp-action="Index">
+                <div class="card-body">
+                    <h2 class="h5 card-title text-success">@modulo.Titulo</h2>
+                    <p class="card-text small">@modulo.Texto</p>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+<p class="text-muted small mt-4">Los seguimientos post-adopción se registran desde la lista de mascotas.</p>
